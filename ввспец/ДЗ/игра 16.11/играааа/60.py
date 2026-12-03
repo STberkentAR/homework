@@ -4,7 +4,7 @@ import random
 import math
 import os
 
-# (я добавил) Исправление пути, чтобы игра искала картинки в своей папке
+# (я добавил) чтобы игра искала картинки в своей папке
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 pygame.init()
