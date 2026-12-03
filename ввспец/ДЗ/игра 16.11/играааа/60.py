@@ -4,7 +4,7 @@ import random
 import math
 import os
 
-# [ДОБАВЛЕНО AI] Исправление пути, чтобы игра искала картинки в своей папке
+# (я добавил) Исправление пути, чтобы игра искала картинки в своей папке
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 pygame.init()
@@ -43,7 +43,7 @@ def load_img(filename, size=(TILE, TILE), fallback_color=(255, 0, 255)):
     pygame.draw.rect(surf, (0, 0, 0), (0, 0, size[0], size[1]), 2)
     return surf
 
-# [ДОБАВЛЕНО AI] Функция для UI, которая обрезает прозрачные края
+# (я добавил) Функция для UI, которая обрезает прозрачные края
 def load_ui_img(filename, size, fallback_color):
     if os.path.exists(filename):
         try:
@@ -75,7 +75,7 @@ TEX_CRACK2 = pygame.transform.scale(pygame.image.load("treshina2.png").convert_a
 TEX_CRACK3 = pygame.transform.scale(pygame.image.load("treshina3.png").convert_alpha(), (TILE, TILE))
 CRACK_TEXTURES = {1: TEX_CRACK1, 2: TEX_CRACK2, 3: TEX_CRACK3}
 
-# [ДОБАВЛЕНО AI] Загрузка новых блоков
+# (я добавил) Загрузка новых блоков
 TEX_WORKBENCH = load_img("workbench.png", fallback_color=(150, 75, 0))
 TEX_PLANKS    = load_img("doski.png", fallback_color=(200, 150, 100))
 TEX_STICK     = load_img("palca.png", fallback_color=(139, 69, 19))
@@ -86,7 +86,7 @@ TEX_CHEST     = load_img("chest.png", fallback_color=(200, 100, 0))
 TEX_BG_DIRT  = load_img("bg_dirt.png", fallback_color=(60, 40, 20))
 TEX_BG_STONE = load_img("bg_stone.png", fallback_color=(40, 40, 40))
 
-# [ДОБАВЛЕНО AI] Нарезка слотов тулбара
+# (я добавил) Нарезка слотов тулбара
 def load_slots(filename, count, size):
     if os.path.exists(filename):
         img = pygame.image.load(filename).convert_alpha()
@@ -274,7 +274,7 @@ class Player:
 start_x, start_y = WORLD_W // 2 * TILE, (surface_heights[WORLD_W // 2] - 2) * TILE
 player = Player(start_x, start_y)
 
-# Спавн верстака
+# (я добавил)Спавн верстака
 wb_x = int(start_x // TILE) + 2
 if 0 <= wb_x < WORLD_W:
     wb_y = surface_heights[wb_x]
@@ -338,10 +338,10 @@ def draw_ui():
     for i in range(10):
         screen.blit(SLOT_IMAGES[i], (t_x + i * SLOT_SIZE, t_y))
 
-    # 2. Рисуем выделенный слот (ТЕПЕРЬ ДО ПРЕДМЕТОВ, чтобы он был на фоне)
+    # 2. Рисуем выделенный слот 
     screen.blit(TEX_SLOT_SELECT, (t_x + selected_slot * SLOT_SIZE, t_y))
 
-    # 3. Рисуем предметы (ПОВЕРХ ВЫДЕЛЕНИЯ)
+    # 3. Рисуем предметы
     for i in range(10):
         item = inventory[i]
         if item:
@@ -459,7 +459,7 @@ def modify_world(mx, my, is_left):
 
         if world[ty][tx] != AIR or not inventory[selected_slot]: return
         
-        # [ДОБАВЛЕНО] Запрещаем ставить палки и инструменты как блоки
+        # (я добавил) Запрещаем ставить палки и инструменты как блоки
         if inventory[selected_slot]['id'] in (STICK, WOOD_PICKAXE, STONE_PICKAXE):
             return
             
@@ -488,7 +488,7 @@ def craft_item(result_id):
                     to_remove -= inventory[i]['count']
                     inventory[i] = None
 
-    # [ИЗМЕНЕНО] Добавление результата с учетом количества (4 доски или 4 палки)
+    # (я добавил) Добавление результата с учетом количества
     amount = 4 if result_id in (PLANKS, STICK) else 1
     
     for _ in range(amount):
