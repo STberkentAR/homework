@@ -31,7 +31,7 @@ menu_font = pygame.font.SysFont("Arial", 80, bold=True)
 btn_font = pygame.font.SysFont("Arial", 40)
 craft_font = pygame.font.SysFont("Arial", 24, bold=True)
 
-# ---------- Функции безопасной загрузки ----------
+# ---------- Функции безопасной загрузки (вроде я добавил, не помню) ----------
 def load_img(filename, size=(TILE, TILE), fallback_color=(255, 0, 255)):
     if os.path.exists(filename):
         try:
